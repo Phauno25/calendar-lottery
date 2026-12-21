@@ -8,7 +8,6 @@ export type Prediction = {
   avatarSrc: string | null
   createdAt: string
   updatedAt: string
-  initial: string
 }
 
 type SavePredictionInput = {
@@ -34,7 +33,6 @@ function toPrediction(row: PredictionRow): Prediction {
     avatarSrc: row.avatar_src,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
-    initial: row.name.trim().charAt(0).toUpperCase() || "?",
   }
 }
 

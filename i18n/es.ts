@@ -34,7 +34,9 @@ export const messages = {
   home: {
     hero: {
       badge: "La gran espera",
-      title: `La llegada de ${EVENT_NAME}`,
+      // El título se muestra en dos líneas: la segunda va destacada.
+      titleLead: "La llegada de",
+      titleAccent: EVENT_NAME,
       description:
         `${EVENT_NAME} puede llegar en cualquier momento y todos tenemos una corazonada. Elegí el día que creés que va a conocer el mundo y veamos quién estuvo más cerca de escuchar primero ese ¡ya viene!`,
       imageAlt: `Imagen de ${EVENT_NAME}`,
@@ -46,7 +48,8 @@ export const messages = {
     },
 
     final: {
-      title: `${EVENT_NAME} ya ha nacido`,
+      titleLead: `${EVENT_NAME} ya ha`,
+      titleAccent: "nacido",
       description: (date: string) =>
         `El ${date}, la espera terminó y empezó la aventura más linda. Gracias por acompañar cada día con tanto cariño.`,
       imageAlt: `Ilustración de la llegada de ${EVENT_NAME}`,

@@ -3,15 +3,13 @@
 import Image from "next/image"
 import { useActionState } from "react"
 import {
-  CircleCheckBigIcon,
   ImageOffIcon,
   ImageUpIcon,
   LoaderCircleIcon,
-  TriangleAlertIcon,
 } from "lucide-react"
 
 import { updateSiteImagesAction } from "@/app/actions"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { FormStatusAlert } from "@/components/form-status-alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -25,7 +23,11 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { messages } from "@/i18n/es"
-import { initialActionState, type ActionState } from "@/lib/action-state"
+import {
+  getFieldErrors,
+  initialActionState,
+  type ActionState,
+} from "@/lib/action-state"
 import {
   FINAL_ILLUSTRATION_SLOT,
   SITE_IMAGE_ACCEPTED_TYPES,
@@ -48,10 +50,6 @@ type SiteImagesFormLabels = {
 type SiteImagesFormProps = {
   groups: SiteImagesFormGroup[]
   labels: SiteImagesFormLabels
-}
-
-function getFieldErrors(state: ActionState, fieldName: string) {
-  return state.fieldErrors?.[fieldName]?.map((message) => ({ message }))
 }
 
 function getStatus(image: SiteImageSetting) {
@@ -206,19 +204,11 @@ export function SiteImagesForm({ groups, labels }: SiteImagesFormProps) {
         </FieldSet>
       ))}
 
-      {state.message ? (
-        <Alert variant={state.status === "error" ? "destructive" : "default"}>
-          {state.status === "error" ? (
-            <TriangleAlertIcon />
-          ) : (
-            <CircleCheckBigIcon />
-          )}
-          <AlertTitle>
-            {state.status === "error" ? labels.errorTitle : labels.successTitle}
-          </AlertTitle>
-          <AlertDescription>{state.message}</AlertDescription>
-        </Alert>
-      ) : null}
+      <FormStatusAlert
+        state={state}
+        errorTitle={labels.errorTitle}
+        successTitle={labels.successTitle}
+      />
 
       <Button type="submit" size="lg" disabled={pending} className="w-full">
         {pending ? (

@@ -7,3 +7,8 @@ export type ActionState = {
 export const initialActionState: ActionState = {
   status: "idle",
 }
+
+/** Errores de un campo con el formato que espera `<FieldError>`. */
+export function getFieldErrors(state: ActionState, fieldName: string) {
+  return state.fieldErrors?.[fieldName]?.map((message) => ({ message }))
+}

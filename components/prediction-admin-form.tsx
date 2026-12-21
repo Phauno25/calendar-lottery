@@ -2,17 +2,15 @@
 
 import { type FormEvent, useActionState } from "react"
 import {
-  CircleCheckBigIcon,
   LoaderCircleIcon,
   Trash2Icon,
-  TriangleAlertIcon,
 } from "lucide-react"
 
 import {
   deletePredictionAction,
   updatePredictionAction,
 } from "@/app/actions"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { FormStatusAlert } from "@/components/form-status-alert"
 import { Button } from "@/components/ui/button"
 import {
   Field,
@@ -22,13 +20,9 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { initialActionState, type ActionState } from "@/lib/action-state"
+import { getFieldErrors, initialActionState } from "@/lib/action-state"
 import { formatPredictionDate } from "@/lib/constants"
 import { messages } from "@/i18n/es"
-
-function getFieldErrors(state: ActionState, fieldName: string) {
-  return state.fieldErrors?.[fieldName]?.map((message) => ({ message }))
-}
 
 type PredictionAdminFormProps = {
   betId: number
@@ -147,23 +141,11 @@ export function PredictionAdminForm({
           </Field>
         </FieldGroup>
 
-        {updateState.message ? (
-          <Alert
-            variant={updateState.status === "error" ? "destructive" : "default"}
-          >
-            {updateState.status === "error" ? (
-              <TriangleAlertIcon />
-            ) : (
-              <CircleCheckBigIcon />
-            )}
-            <AlertTitle>
-              {updateState.status === "error"
-                ? messages.admin.predictionForm.updateErrorTitle
-                : messages.admin.predictionForm.updateSuccessTitle}
-            </AlertTitle>
-            <AlertDescription>{updateState.message}</AlertDescription>
-          </Alert>
-        ) : null}
+        <FormStatusAlert
+          state={updateState}
+          errorTitle={messages.admin.predictionForm.updateErrorTitle}
+          successTitle={messages.admin.predictionForm.updateSuccessTitle}
+        />
 
         <Button
           type="submit"
@@ -187,15 +169,10 @@ export function PredictionAdminForm({
       >
         <input type="hidden" name="betId" value={betId} />
 
-        {deleteState.status === "error" && deleteState.message ? (
-          <Alert variant="destructive">
-            <TriangleAlertIcon />
-            <AlertTitle>
-              {messages.admin.predictionForm.deleteErrorTitle}
-            </AlertTitle>
-            <AlertDescription>{deleteState.message}</AlertDescription>
-          </Alert>
-        ) : null}
+        <FormStatusAlert
+          state={deleteState}
+          errorTitle={messages.admin.predictionForm.deleteErrorTitle}
+        />
 
         <Button
           type="submit"

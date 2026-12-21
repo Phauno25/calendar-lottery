@@ -7,13 +7,7 @@ import {
 } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarGroupCount,
-  AvatarImage,
-} from "@/components/ui/avatar";
+import { AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -31,10 +25,11 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { GoogleSignInButton } from "@/components/google-sign-in-button";
+import { PersonAvatar } from "@/components/person-avatar";
 import { FinalBirthScreen } from "@/components/final-birth-screen";
 import { SiteFooter } from "@/components/site-footer";
 import { messages } from "@/i18n/es";
-import { getBirthSettings } from "@/lib/birth-settings";
+import { getBirthSettings, isBirthAnnounced } from "@/lib/birth-settings";
 import { getCalendarSettings } from "@/lib/calendar-settings";
 import {
   buildCalendarMonths,
@@ -236,20 +231,14 @@ function MonthCalendar({
                       aria-label={entries.map((entry) => entry.name).join(", ")}
                     >
                       {visibleEntries.map((prediction) => (
-                        <Avatar
+                        <PersonAvatar
                           key={prediction.id}
+                          name={prediction.name}
+                          src={prediction.avatarSrc}
                           size="sm"
                           title={`${prediction.name} - ${formatPredictionDate(prediction.predictionDate)}`}
                           className="ring-2 ring-card"
-                        >
-                          {prediction.avatarSrc ? (
-                            <AvatarImage
-                              src={prediction.avatarSrc}
-                              alt={prediction.name}
-                            />
-                          ) : null}
-                          <AvatarFallback>{prediction.initial}</AvatarFallback>
-                        </Avatar>
+                        />
                       ))}
                       {hiddenEntries > 0 ? (
                         <AvatarGroupCount className="text-[0.625rem]">
@@ -284,7 +273,7 @@ export default async function Home({ searchParams }: HomePageProps) {
   const birthSettings = getBirthSettings();
   const predictions = listPredictions();
 
-  if (birthSettings.winnerScreenActive && birthSettings.birthDate) {
+  if (isBirthAnnounced(birthSettings)) {
     return (
       <FinalBirthScreen
         birthDate={birthSettings.birthDate}
@@ -315,9 +304,6 @@ export default async function Home({ searchParams }: HomePageProps) {
     settings.startDate,
     settings.endDate,
   );
-  const titleParts = messages.home.hero.title.split(" ");
-  const titleName = titleParts.pop();
-  const titleLead = titleParts.join(" ");
 
   return (
     <div className="app-shell">
@@ -330,9 +316,11 @@ export default async function Home({ searchParams }: HomePageProps) {
         >
           <div className="flex flex-col items-start gap-5 lg:pl-6">
             <h1 className="max-w-xl text-balance font-serif text-5xl font-semibold sm:text-6xl lg:text-7xl">
-              {titleLead}
+              {messages.home.hero.titleLead}
               <br />
-              <em className="font-bold text-primary">{titleName}</em>
+              <em className="font-bold text-primary">
+                {messages.home.hero.titleAccent}
+              </em>
             </h1>
             <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
               {messages.home.hero.description}
@@ -441,15 +429,10 @@ export default async function Home({ searchParams }: HomePageProps) {
                       key={prediction.id}
                       className="flex items-center gap-3 border-t border-border py-3 first:border-t-0 first:pt-0 sm:nth-[2]:border-t-0 sm:nth-[2]:pt-0"
                     >
-                      <Avatar title={prediction.name}>
-                        {prediction.avatarSrc ? (
-                          <AvatarImage
-                            src={prediction.avatarSrc}
-                            alt={prediction.name}
-                          />
-                        ) : null}
-                        <AvatarFallback>{prediction.initial}</AvatarFallback>
-                      </Avatar>
+                      <PersonAvatar
+                        name={prediction.name}
+                        src={prediction.avatarSrc}
+                      />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium">
                           {prediction.name}

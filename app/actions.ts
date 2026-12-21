@@ -7,7 +7,11 @@ import { z } from "zod"
 import { auth, signOut } from "@/auth"
 import { requireAdminSession } from "@/lib/admin-auth"
 import { type ActionState } from "@/lib/action-state"
-import { getBirthSettings, updateBirthSettings } from "@/lib/birth-settings"
+import {
+  getBirthSettings,
+  isBirthAnnounced,
+  updateBirthSettings,
+} from "@/lib/birth-settings"
 import {
   getCalendarSettings,
   updateCalendarSettings,
@@ -137,9 +141,7 @@ export async function submitBetAction(
   _previousState: ActionState,
   formData: FormData
 ): Promise<ActionState> {
-  const birthSettings = getBirthSettings()
-
-  if (birthSettings.winnerScreenActive && birthSettings.birthDate) {
+  if (isBirthAnnounced(getBirthSettings())) {
     redirect("/")
   }
 

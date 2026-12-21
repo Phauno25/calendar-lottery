@@ -28,6 +28,16 @@ function toBirthSettings(row: BirthSettingsRow): BirthSettings {
   }
 }
 
+/**
+ * El nacimiento está anunciado cuando la pantalla final está activa y hay
+ * fecha cargada: la portada muestra a los ganadores y se cierran las apuestas.
+ */
+export function isBirthAnnounced(
+  settings: BirthSettings
+): settings is BirthSettings & { birthDate: string } {
+  return settings.winnerScreenActive && settings.birthDate !== null
+}
+
 export function getBirthSettings() {
   const row = getBirthSettingsStatement.get() as BirthSettingsRow | undefined
 

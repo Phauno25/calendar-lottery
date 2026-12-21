@@ -2,7 +2,7 @@ import { redirect } from "next/navigation"
 
 import { auth } from "@/auth"
 import { BetForm } from "@/components/bet-form"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { PersonAvatar } from "@/components/person-avatar"
 import { Badge } from "@/components/ui/badge"
 import {
   Card,
@@ -18,7 +18,7 @@ import {
   getPredictionDateConstraints,
 } from "@/lib/constants"
 import { getCalendarSettings } from "@/lib/calendar-settings"
-import { getBirthSettings } from "@/lib/birth-settings"
+import { getBirthSettings, isBirthAnnounced } from "@/lib/birth-settings"
 import { getPredictionByEmail } from "@/lib/predictions"
 import { messages } from "@/i18n/es"
 
@@ -26,9 +26,7 @@ export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
 export default async function ApuestaPage() {
-  const birthSettings = getBirthSettings()
-
-  if (birthSettings.winnerScreenActive && birthSettings.birthDate) {
+  if (isBirthAnnounced(getBirthSettings())) {
     redirect("/")
   }
 
@@ -78,14 +76,7 @@ export default async function ApuestaPage() {
           </CardHeader>
           <CardContent className="flex flex-col gap-8 p-6 sm:p-8 lg:p-10">
             <div className="flex items-center gap-3 rounded-xl bg-muted/45 p-4">
-              <Avatar size="lg">
-                {userImage ? (
-                  <AvatarImage src={userImage} alt={userName} />
-                ) : null}
-                <AvatarFallback>
-                  {userName.trim().charAt(0).toUpperCase() || "?"}
-                </AvatarFallback>
-              </Avatar>
+              <PersonAvatar name={userName} src={userImage} size="lg" />
               <div className="min-w-0">
                 <p className="truncate font-medium">{userName}</p>
                 <p className="text-sm text-muted-foreground">

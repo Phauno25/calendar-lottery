@@ -3,13 +3,11 @@
 import { useActionState } from "react"
 import {
   BabyIcon,
-  CircleCheckBigIcon,
   LoaderCircleIcon,
-  TriangleAlertIcon,
 } from "lucide-react"
 
 import { updateBirthSettingsAction } from "@/app/actions"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { FormStatusAlert } from "@/components/form-status-alert"
 import { Button } from "@/components/ui/button"
 import {
   Field,
@@ -20,15 +18,11 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { messages } from "@/i18n/es"
-import { initialActionState, type ActionState } from "@/lib/action-state"
+import { getFieldErrors, initialActionState } from "@/lib/action-state"
 
 type BirthSettingsFormProps = {
   birthDate: string | null
   winnerScreenActive: boolean
-}
-
-function getFieldErrors(state: ActionState, fieldName: string) {
-  return state.fieldErrors?.[fieldName]?.map((message) => ({ message }))
 }
 
 export function BirthSettingsForm({
@@ -93,21 +87,11 @@ export function BirthSettingsForm({
         </Field>
       </FieldGroup>
 
-      {state.message ? (
-        <Alert variant={state.status === "error" ? "destructive" : "default"}>
-          {state.status === "error" ? (
-            <TriangleAlertIcon />
-          ) : (
-            <CircleCheckBigIcon />
-          )}
-          <AlertTitle>
-            {state.status === "error"
-              ? messages.admin.birthSettingsForm.errorTitle
-              : messages.admin.birthSettingsForm.successTitle}
-          </AlertTitle>
-          <AlertDescription>{state.message}</AlertDescription>
-        </Alert>
-      ) : null}
+      <FormStatusAlert
+        state={state}
+        errorTitle={messages.admin.birthSettingsForm.errorTitle}
+        successTitle={messages.admin.birthSettingsForm.successTitle}
+      />
 
       <Button type="submit" size="lg" disabled={pending} className="w-full">
         {pending ? (

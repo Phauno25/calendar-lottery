@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { HeartIcon, TrophyIcon, UsersIcon } from "lucide-react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { PersonAvatar } from "@/components/person-avatar"
 import { Badge } from "@/components/ui/badge"
 import {
   Card,
@@ -39,9 +39,6 @@ export function FinalBirthScreen({
     (prediction) => prediction.predictionDate === birthDate
   )
   const formattedBirthDate = formatPredictionDate(birthDate)
-  const titleParts = messages.home.final.title.split(" ")
-  const titleAccent = titleParts.pop()
-  const titleLead = titleParts.join(" ")
 
   return (
     <div className="app-shell overflow-hidden">
@@ -54,9 +51,11 @@ export function FinalBirthScreen({
         >
           <div className="flex flex-col items-start gap-5 lg:pl-6">
             <h1 className="max-w-2xl text-balance font-serif text-5xl font-semibold tracking-[-0.035em] sm:text-6xl lg:text-7xl">
-              {titleLead}
+              {messages.home.final.titleLead}
               <br />
-              <em className="font-bold text-primary">{titleAccent}</em>
+              <em className="font-bold text-primary">
+                {messages.home.final.titleAccent}
+              </em>
             </h1>
             <p className="max-w-[60ch] text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
               {messages.home.final.description(formattedBirthDate)}
@@ -125,12 +124,11 @@ export function FinalBirthScreen({
                     key={winner.id}
                     className="flex items-center gap-4 rounded-2xl bg-card p-4 text-left shadow-sm sm:p-5"
                   >
-                    <Avatar size="lg" title={winner.name}>
-                      {winner.avatarSrc ? (
-                        <AvatarImage src={winner.avatarSrc} alt={winner.name} />
-                      ) : null}
-                      <AvatarFallback>{winner.initial}</AvatarFallback>
-                    </Avatar>
+                    <PersonAvatar
+                      name={winner.name}
+                      src={winner.avatarSrc}
+                      size="lg"
+                    />
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-serif text-2xl font-semibold">
                         {winner.name}
@@ -171,15 +169,10 @@ export function FinalBirthScreen({
                       key={prediction.id}
                       className="flex min-w-0 items-center gap-3 border-t border-border py-3 first:border-t-0 first:pt-0 sm:nth-[2]:border-t-0 sm:nth-[2]:pt-0 lg:nth-[3]:border-t-0 lg:nth-[3]:pt-0"
                     >
-                      <Avatar title={prediction.name}>
-                        {prediction.avatarSrc ? (
-                          <AvatarImage
-                            src={prediction.avatarSrc}
-                            alt={prediction.name}
-                          />
-                        ) : null}
-                        <AvatarFallback>{prediction.initial}</AvatarFallback>
-                      </Avatar>
+                      <PersonAvatar
+                        name={prediction.name}
+                        src={prediction.avatarSrc}
+                      />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium">
                           {prediction.name}

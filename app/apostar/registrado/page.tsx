@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/card"
 import { messages } from "@/i18n/es"
 import { isAdminEmail } from "@/lib/admin-auth"
-import { getBirthSettings } from "@/lib/birth-settings"
+import { getBirthSettings, isBirthAnnounced } from "@/lib/birth-settings"
 import { formatPredictionDate } from "@/lib/constants"
 import { getPredictionByEmail } from "@/lib/predictions"
 
@@ -24,9 +24,7 @@ export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
 export default async function ExistingPredictionPage() {
-  const birthSettings = getBirthSettings()
-
-  if (birthSettings.winnerScreenActive && birthSettings.birthDate) {
+  if (isBirthAnnounced(getBirthSettings())) {
     redirect("/")
   }
 

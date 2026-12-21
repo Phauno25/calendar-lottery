@@ -14,10 +14,10 @@ import { auth } from "@/auth"
 import { AdminLoginForm } from "@/components/admin-login-form"
 import { BirthSettingsForm } from "@/components/birth-settings-form"
 import { CalendarSettingsForm } from "@/components/calendar-settings-form"
+import { PersonAvatar } from "@/components/person-avatar"
 import { PredictionAdminForm } from "@/components/prediction-admin-form"
 import { SiteImagesForm } from "@/components/site-images-form"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -313,15 +313,11 @@ export default async function AdminPage() {
                         className="bg-paper p-4 sm:p-5"
                       >
                         <div className="flex flex-wrap items-center gap-3">
-                          <Avatar size="lg" title={prediction.name}>
-                            {prediction.avatarSrc ? (
-                              <AvatarImage
-                                src={prediction.avatarSrc}
-                                alt={prediction.name}
-                              />
-                            ) : null}
-                            <AvatarFallback>{prediction.initial}</AvatarFallback>
-                          </Avatar>
+                          <PersonAvatar
+                            name={prediction.name}
+                            src={prediction.avatarSrc}
+                            size="lg"
+                          />
                           <div className="min-w-0 flex-1">
                             <p className="truncate font-medium">
                               {prediction.name}
