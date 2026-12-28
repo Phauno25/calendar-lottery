@@ -290,7 +290,12 @@ export default async function AdminPage() {
                       images: pickImages(siteImages, POLAROID_IMAGE_SLOTS),
                     },
                   ]}
-                  labels={messages.admin.imageForm}
+                  labels={{
+                    errorTitle: messages.admin.imageForm.errorTitle,
+                    successTitle: messages.admin.imageForm.successTitle,
+                    saveAction: messages.admin.imageForm.saveAction,
+                    savingAction: messages.admin.imageForm.savingAction,
+                  }}
                 />
               </CardContent>
             </Card>
